@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated reports and ad hoc QA output
+output/
+output_*/
+!examples/demo_output/

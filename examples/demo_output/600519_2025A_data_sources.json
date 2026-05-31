@@ -1,0 +1,164 @@
+[
+  {
+    "field": "company.name",
+    "source": "demo fixture",
+    "raw_field": "name",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "company.code",
+    "source": "demo fixture",
+    "raw_field": "code",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "company.industry",
+    "source": "demo fixture",
+    "raw_field": "industry",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "company.listing_status",
+    "source": "demo fixture",
+    "raw_field": "listing_status",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "company.listing_date",
+    "source": "demo fixture",
+    "raw_field": "listing_date",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "snapshot.latest_price",
+    "source": "demo fixture",
+    "raw_field": "snapshot.latest_price",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "snapshot.market_cap",
+    "source": "demo fixture",
+    "raw_field": "snapshot.market_cap",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "valuation.pe",
+    "source": "demo fixture",
+    "raw_field": "valuation.pe",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "valuation.pb",
+    "source": "demo fixture",
+    "raw_field": "valuation.pb",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "valuation.ps",
+    "source": "demo fixture",
+    "raw_field": "valuation.ps",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.revenue",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.revenue",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.parent_net_profit",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.parent_net_profit",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.deducted_net_profit",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.deducted_net_profit",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.operating_cash_flow",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.operating_cash_flow",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.total_assets",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.total_assets",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.total_liabilities",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.total_liabilities",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.accounts_receivable",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.accounts_receivable",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  },
+  {
+    "field": "financial.latest.inventory",
+    "source": "demo fixture",
+    "raw_field": "financial.latest.inventory",
+    "fetched_at": "2026-05-26T00:32:20",
+    "missing": false,
+    "estimated": true,
+    "note": ""
+  }
+]

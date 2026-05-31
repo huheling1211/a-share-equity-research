@@ -1,0 +1,4 @@
+interface:
+  display_name: "A-Share Equity Research"
+  short_description: "0-threshold A-share visual research reports"
+  default_prompt: "Use $a-share-equity-research to generate a source-tracked A-share earnings research report."

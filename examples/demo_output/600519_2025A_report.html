@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>600519 贵州茅台 2025年报 可视化投研分析</title>
+  <style>
+    :root {
+      --bg-primary: #0B1929;
+      --bg-card: #0F2437;
+      --bg-card-hover: #132D47;
+      --bg-header: #1A3550;
+      --border: #1F3A56;
+      --border-accent: #C8A45D;
+      --text-primary: #E8EDF2;
+      --text-secondary: #8FA3B8;
+      --text-muted: #5A7089;
+      --gold: #C8A45D;
+      --gold-light: #E0C882;
+      --blue: #5B9BD5;
+      --red: #E85D5D;
+      --green: #2ECC71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 1760px; margin: 0 auto; padding: 28px; }
+
+    /* ── Hero ──────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0D2240 0%, #1A3A5C 50%, #0F2437 100%);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--border-accent);
+      padding: 32px 36px 28px;
+      border-radius: 10px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 300px; height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(200, 164, 93, 0.04) 100%);
+      pointer-events: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .eyebrow {
+      color: var(--text-muted);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(200, 164, 93, 0.15);
+      border: 1px solid rgba(200, 164, 93, 0.3);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      margin: 12px 0;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle { color: var(--text-muted); font-size: 14px; }
+
+    /* ── Grid Layout ──────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    /* ── Cards ─────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .card:hover {
+      border-color: rgba(91, 155, 213, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(91, 155, 213, 0.1);
+    }
+    .card h2 {
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+      border-left: 3px solid var(--border-accent);
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+    }
+    .card .body { padding: 16px 18px; }
+
+    /* ── KPI Panel ─────────────────────────────────── */
+    .kpi-panel {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .kpi-panel h2 { grid-column: 1 / -1; }
+    .kpi {
+      min-height: 128px;
+      padding: 18px 22px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+    .kpi:hover { background: rgba(91, 155, 213, 0.04); }
+    .kpi:nth-of-type(4n) { border-right: 0; }
+    .kpi:nth-last-of-type(-n + 4) { border-bottom: 0; }
+    .kpi .label {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .kpi .value {
+      margin-top: 6px;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .kpi .note {
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* ── Content / Charts ─────────────────────────── */
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+    .content aside .section:first-child { margin-top: 0; }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .chart-grid .wide { grid-column: 1 / -1; }
+    .chart-grid img {
+      width: 100%;
+      display: block;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* ── Tables ────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-secondary);
+      background: var(--bg-header);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    tbody tr:nth-child(even) { background: rgba(15, 36, 55, 0.5); }
+    tbody tr:hover { background: rgba(91, 155, 213, 0.06); }
+    td:nth-child(n+3) { text-align: right; }
+
+    /* ── Sections ──────────────────────────────────── */
+    .section { margin-top: 18px; }
+    .full { grid-column: 1 / -1; }
+
+    /* ── Utilities ─────────────────────────────────── */
+    .accent { color: var(--gold); }
+    .red { color: var(--red); }
+    .green { color: var(--green); }
+    .muted { color: var(--text-muted); }
+    .notes { list-style: none; padding: 0; }
+    .notes li {
+      margin: 8px 0;
+      padding-left: 16px;
+      position: relative;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .notes li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* ── Footer ────────────────────────────────────── */
+    .footer {
+      margin: 28px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 1080px) {
+      .grid, .content, .chart-grid, .kpi-panel { grid-template-columns: 1fr; }
+      .shell { padding: 16px; }
+      h1 { font-size: 26px; }
+      .kpi .value { font-size: 24px; }
+      .kpi { min-height: auto; border-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="eyebrow">A-Share Equity Research ┃ Financial Dashboard</div>
+        <span class="pill">投研报告</span>
+      </div>
+      <h1>600519 贵州茅台 2025年报 可视化投研分析</h1>
+      <p class="subtitle">报告日: 2025-12-31 | 口径: 年度口径 | 数据源: AkShare / CNINFO / EastMoney / Tencent public data</p>
+    </section>
+
+    <section class="grid">
+      <aside class="card kpi-panel">
+        <h2>Company Snapshot</h2>
+        <div class="kpi"><div class="label">股票代码</div><div class="value">600519</div><div class="note">白酒</div></div><div class="kpi"><div class="label">最新价</div><div class="value">1,810.00 元</div><div class="note"><span class="red">▲ +1.20%</span></div></div><div class="kpi"><div class="label">总市值</div><div class="value">22,730.00 亿元</div><div class="note">公开行情字段</div></div><div class="kpi"><div class="label">PE / PB</div><div class="value">24.10x / 8.90x</div><div class="note">PS 11.90x</div></div><div class="kpi"><div class="label">营业收入</div><div class="value">1,908.54 亿元</div><div class="note">年度口径</div></div><div class="kpi"><div class="label">归母净利润</div><div class="value">949.80 亿元</div><div class="note">ROE 34.70%</div></div><div class="kpi"><div class="label">经营现金流</div><div class="value">900.30 亿元</div><div class="note">与利润匹配度看下方模块</div></div>
+      </aside>
+
+      <section class="content">
+        <div>
+          <div class="chart-grid">
+            <section class="card chart-card"><h2>营收 / 归母净利润</h2><img alt="营收 / 归母净利润" src="600519_2025A_charts/01_revenue_profit.png" /></section>
+<section class="card chart-card"><h2>毛利率 / 净利率</h2><img alt="毛利率 / 净利率" src="600519_2025A_charts/02_margins.png" /></section>
+<section class="card chart-card"><h2>经营现金流 vs 归母净利润</h2><img alt="经营现金流 vs 归母净利润" src="600519_2025A_charts/03_cash_profit.png" /></section>
+<section class="card chart-card"><h2>资产负债率趋势</h2><img alt="资产负债率趋势" src="600519_2025A_charts/04_debt_ratio.png" /></section>
+<section class="card chart-card wide"><h2>PE / PB 同行对比</h2><img alt="PE / PB 同行对比" src="600519_2025A_charts/05_valuation_peers.png" /></section>
+          </div>
+        </div>
+        <aside>
+          <section class="card section"><h2>估值与同行</h2><div class="body"><table><thead><tr><th>代码</th><th>名称</th><th>PE</th><th>PB</th></tr></thead><tbody><tr><td>000858</td><td>五粮液</td><td>18.20x</td><td>3.60x</td></tr><tr><td>000568</td><td>泸州老窖</td><td>20.50x</td><td>4.80x</td></tr><tr><td>600519</td><td>贵州茅台</td><td>24.10x</td><td>8.90x</td></tr></tbody></table></div></section>
+<section class="card section"><h2>公告 / 公开信息</h2><div class="body"><table><thead><tr><th>日期</th><th>标题</th></tr></thead><tbody><tr><td>2026-04-17</td><td>贵州茅台2025年年度报告</td></tr></tbody></table></div></section>
+        </aside>
+      </section>
+    </section>
+
+    <section class="section"><section class="card section"><h2>1. 公司快照</h2><div class="body"><p>贵州茅台（600519），所属白酒行业。本期报告为2025年报（年度口径），最新价 1,810.00 元。</p></div></section></section>
+<section class="section"><section class="card section"><h2>2. 财报总览</h2><div class="body"><table><thead><tr><th>指标</th><th>数值</th></tr></thead><tbody><tr><td>营业收入</td><td>1,908.54 亿元</td></tr><tr><td>归母净利润</td><td>949.80 亿元</td></tr><tr><td>扣非净利润</td><td>949.50 亿元</td></tr><tr><td>毛利率</td><td>92.00%</td></tr><tr><td>净利率</td><td>49.77%</td></tr><tr><td>ROE</td><td>34.70%</td></tr></tbody></table></div></section></section>
+<section class="section"><section class="card section"><h2>3. 三张表分析</h2><div class="body"><table><thead><tr><th>报表</th><th>核心观察</th></tr></thead><tbody><tr><td>利润表</td><td>收入 1,908.54 亿元，归母净利润 949.80 亿元。</td></tr><tr><td>资产负债表</td><td>总资产 3,250.00 亿元，总负债 532.00 亿元。</td></tr><tr><td>现金流量表</td><td>经营现金流 900.30 亿元。</td></tr></tbody></table></div></section></section>
+<section class="section"><section class="card section"><h2>4. 经营质量</h2><div class="body"><ul class='notes'><li>经营现金流 / 归母净利润：0.95x</li><li>应收账款：3.60 亿元</li><li>存货：512.80 亿元</li></ul></div></section></section>
+<section class="section"><section class="card section"><h2>5. 成长与盈利能力</h2><div class="body"><table><thead><tr><th>指标</th><th>变化</th></tr></thead><tbody><tr><td>收入同比</td><td>9.79%</td></tr><tr><td>归母净利润同比</td><td>10.15%</td></tr><tr><td>毛利率</td><td>92.00%</td></tr><tr><td>ROE</td><td>34.70%</td></tr></tbody></table></div></section></section>
+<section class="section"><section class="card section"><h2>6. 风险与待验证问题</h2><div class="body"><ul class='notes'><li>Demo data is synthetic and should not be used for investment decisions.</li></ul></div></section></section>
+
+    <p class="footer">Generated at 2026-05-26 00:32:20. This report is generated from public data and is not investment advice.</p>
+  </main>
+</body>
+</html>
